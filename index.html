@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Solution Tester</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Cloud Solution Tester</h1>
+      <p>Quickly test cloud endpoints, response status, latency, and JSON health payloads.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="field-group">
+          <label for="endpoint">Cloud Endpoint URL</label>
+          <input id="endpoint" type="url" placeholder="https://api.example.com/health" />
+        </div>
+
+        <div class="field-group radio-group">
+          <label>Request Type</label>
+          <label><input type="radio" name="method" value="GET" checked /> GET</label>
+          <label><input type="radio" name="method" value="POST" /> POST</label>
+        </div>
+
+        <div class="field-group">
+          <label for="payload">JSON Payload (optional for POST)</label>
+          <textarea id="payload" placeholder='{"name":"value"}'></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="runTest">Run Test</button>
+          <button id="clearLog" class="secondary">Clear Log</button>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <h2>Result</h2>
+        <div class="result-grid">
+          <div>
+            <strong>Status</strong>
+            <p id="status">—</p>
+          </div>
+          <div>
+            <strong>Latency</strong>
+            <p id="latency">—</p>
+          </div>
+          <div>
+            <strong>Content Type</strong>
+            <p id="contentType">—</p>
+          </div>
+        </div>
+
+        <div class="log-box">
+          <h3>Response Log</h3>
+          <pre id="log">Enter an endpoint and run the test.</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
